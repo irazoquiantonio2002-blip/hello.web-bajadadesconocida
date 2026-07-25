@@ -570,6 +570,43 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .combo__content p { margin-top: 14px; color: rgba(255, 255, 255, 0.85); }
 .combo__content .btn { margin-top: 26px; }
 
+/* ---------- Parallax (secciones con imagen de fondo fija) ---------- */
+.parallax {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--color-white);
+  overflow: hidden;
+}
+.parallax::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 14, 12, 0.5) 0%, rgba(15, 14, 12, 0.68) 100%);
+}
+.parallax--intro { background-image: url("../assets/img/hero-bg.jpg"); }
+.parallax--marine { background-image: url("../assets/img/tour-safari-marino.jpg"); }
+.parallax--shark { background-image: url("../assets/img/tour-tiburon-ballena.jpg"); }
+
+.parallax__content { position: relative; z-index: 1; max-width: 680px; padding: 0 24px; }
+.parallax__content .eyebrow { justify-content: center; color: var(--color-orange-light); }
+.parallax__content .eyebrow::before { background: var(--color-orange-light); }
+.parallax__content h2 { margin-top: 16px; font-size: clamp(1.9rem, 3.6vw, 2.9rem); color: var(--color-white); }
+.parallax__content p { margin-top: 18px; font-size: 1.05rem; color: rgba(255, 255, 255, 0.88); }
+.parallax__content .btn { margin-top: 30px; }
+
+@media (max-width: 720px) {
+  /* iOS no soporta background-attachment: fixed; se degrada a scroll para evitar renders rotos */
+  .parallax { background-attachment: scroll; min-height: 360px; }
+}
+
 /* ---------- Testimonios ---------- */
 .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .testimonial-card {
