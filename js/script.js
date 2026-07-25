@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function () {
     /* Acordeón de submenús en móvil */
     document.querySelectorAll('.has-dropdown > .nav-link').forEach(function (link) {
       link.addEventListener('click', function (e) {
-        if (window.innerWidth <= 880) {
+        if (window.innerWidth <= 1024) {
           e.preventDefault();
           var parent = link.parentElement;
           document.querySelectorAll('.has-dropdown.is-open').forEach(function (open) {
